@@ -1,6 +1,5 @@
-﻿// ETAPA 1
-
-using System.Globalization;
+﻿
+// ETAPA 1
 
 const string CommerceName = "MAXI kiosco";
 Console.Write("Nombre del cajero: ");
@@ -38,7 +37,7 @@ do
             decimal productPrice2 = decimal.Parse(Console.ReadLine());
 
             cantidadProductos++;
-            totalProductos += productPrice2; // Acumulamos el precio del producto al total
+            totalProductos += productPrice2; // Acumula el precio del producto al total
 
             Console.WriteLine($"Producto '{productName2}' agregado.");
 
@@ -62,23 +61,26 @@ do
 const double percentage1 = 0.10;
 const double percentage2 = 0.05;
 decimal newTotal;
+decimal discountAmount = 0;
 
-if (totalProductos > 500000)
+if (totalProductos > 50000)
 {
-    newTotal = totalProductos - (totalProductos * (decimal)percentage1);
+    discountAmount = totalProductos * (decimal)percentage1;
+    newTotal = totalProductos - discountAmount;
     Console.WriteLine("Se aplicará un descuento del 10%");
     Console.WriteLine($"Subtotal: ${totalProductos}");
-    Console.WriteLine($"Descuento: ${totalProductos * (decimal)percentage1}");
-    Console.WriteLine($"Total a pagar: ${totalProductos - (totalProductos * (decimal)percentage1)}");
+    Console.WriteLine($"Descuento: ${discountAmount}");
+    Console.WriteLine($"Total a pagar: ${newTotal}");
     Console.ReadLine();
 }
-else if (totalProductos > 20000) {
+ else if (totalProductos > 20000) {
 
-    newTotal = totalProductos - (totalProductos * (decimal)percentage2);
+    discountAmount = totalProductos * (decimal)percentage2;
+    newTotal = totalProductos - discountAmount;
     Console.WriteLine("Se aplicará un descuento del 5%");
     Console.WriteLine($"Subtotal: ${totalProductos}");
-    Console.WriteLine($"Descuento: ${totalProductos * (decimal)percentage2}");
-    Console.WriteLine($"Total a pagar: ${totalProductos - (totalProductos * (decimal)percentage2)}");
+    Console.WriteLine($"Descuento: ${discountAmount}");
+    Console.WriteLine($"Total a pagar: ${newTotal}");
     Console.ReadLine();
 }
 else
@@ -94,6 +96,10 @@ else
 bool validOption;
 int paymentOption;
 double charge = 0.15;
+decimal cashDiscount = 0;
+decimal totalWithCharge = 0;
+decimal total;
+
 
 do {
     Console.WriteLine("Seleccione el metodo de pago: 1. Efectivo  2. Debito  3. Credito");
@@ -102,29 +108,62 @@ do {
     switch (paymentOption)
     {
         case 1:
+
+            cashDiscount = newTotal * (decimal)percentage1;
+            total = newTotal - cashDiscount;
             Console.WriteLine("Se aplica un 10% de descuento por pago en efectivo.");
-            Console.WriteLine($"Total: ${newTotal - (newTotal * (decimal)percentage1)}");
+            Console.WriteLine($"Total: ${total}");
             validOption = true;
             Console.ReadLine();
             break;
 
         case 2:
+            total = newTotal;
             Console.WriteLine("No se aplica ningún descuento por pago con tarjeta de débito.");
-            Console.WriteLine($"Total: ${newTotal}");
+            Console.WriteLine($"Total: ${total}");
             validOption = true;
             Console.ReadLine();
             break;
 
         case 3:
+            totalWithCharge = newTotal * (decimal)charge;
+            total = newTotal + totalWithCharge;
             Console.WriteLine("Se aplica un 15% de recargo por pago con tarjeta de crédito.");
-            Console.WriteLine($"Total: ${newTotal + (newTotal * (decimal)charge)}");
+            Console.WriteLine($"Total: ${total}");
             validOption = true;
             Console.ReadLine();
             break;
         default:
+
+            total = 0;
             Console.WriteLine("Opción inválida. Intente de nuevo.");
             validOption = false;
             Console.ReadLine();
             break;
     }
 } while (!validOption);
+
+// ETAPA 6
+
+for (int i = 0; i < 10; i++)
+{
+    Console.Write("=");
+}
+Console.WriteLine();
+
+Console.WriteLine($"{CommerceName}");
+Console.WriteLine($"Cajero: {cashierName}");
+Console.WriteLine($"Productos: {cantidadProductos}");
+Console.WriteLine($"Subtotal: {totalProductos}");
+if (discountAmount > 0 || cashDiscount > 0)
+{
+    decimal descuentoTotal = discountAmount + cashDiscount;
+    Console.WriteLine($"Descuento: ${descuentoTotal}");
+}
+if (totalWithCharge > 0)
+{
+    Console.WriteLine($"Recargo: {totalWithCharge}");
+}
+Console.WriteLine($"TOTAL: ${total}");
+
+Console.ReadLine();
