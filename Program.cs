@@ -59,3 +59,27 @@ do
 
 // ETAPA 4
 
+const double percentage1 = 0.10;
+const double percentage2 = 0.05;
+
+if (totalProductos > 500000)
+{
+    Console.WriteLine("Se aplicará un descuento del 10%");
+    Console.WriteLine($"Subtotal: ${totalProductos}");
+    Console.WriteLine($"Descuento: ${totalProductos * (decimal)percentage1}");
+    Console.WriteLine($"Total a pagar: ${totalProductos - (totalProductos * (decimal)percentage1)}");
+    Console.ReadLine();
+}
+else if (totalProductos > 20000) {
+    Console.WriteLine("Se aplicará un descuento del 5%");
+    Console.WriteLine($"Subtotal: ${totalProductos}");
+    Console.WriteLine($"Descuento: ${totalProductos * (decimal)percentage2}");
+    Console.WriteLine($"Total a pagar: ${totalProductos - (totalProductos * (decimal)percentage2)}");
+    Console.ReadLine();
+}
+else
+{
+    Console.WriteLine("No se aplicará ningún descuento.");
+    Console.WriteLine($"Total a pagar: ${totalProductos}");
+    Console.ReadLine();
+}
